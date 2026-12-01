@@ -1,23 +1,24 @@
+using Cadmus.Api.Config;
+using Cadmus.Api.Config.Services;
+using Cadmus.Api.Controllers;
+using Cadmus.Api.Controllers.Import;
 using Cadmus.Api.Services;
 using Cadmus.Api.Services.Seeding;
 using Cadmus.Core;
+using Cadmus.Core.Config;
+using Cadmus.Febo.Services;
+using Cadmus.Seed;
 using Fusi.Api.Auth.Models;
+using Fusi.Api.Auth.Services;
+using Microsoft.AspNetCore.HttpOverrides;
 using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using Serilog;
-using System.Diagnostics;
-using Cadmus.Core.Config;
-using Cadmus.Seed;
-using Fusi.Api.Auth.Services;
-using System.Text.Json;
-using Serilog.Events;
-using Microsoft.AspNetCore.HttpOverrides;
+using Pleiades.Api.Controllers;
 using Scalar.AspNetCore;
-using Cadmus.Api.Controllers;
-using Cadmus.Api.Config.Services;
-using Cadmus.Api.Config;
-using Cadmus.Api.Controllers.Import;
-using Cadmus.Febo.Services;
+using Serilog;
+using Serilog.Events;
+using System.Diagnostics;
+using System.Text.Json;
 
 namespace CadmusFeboApi;
 
@@ -59,6 +60,10 @@ public static class Program
 
         // previewer
         services.AddSingleton(p => ServiceConfigurator.GetPreviewer(p, config));
+
+        // Pleiades (section Pleiades, ConnectionStrings:Pleiades; requires
+        // PostGIS; seeded from the binary dumps in Pleiades:DataDirectory)
+        services.AddPleiadesServices(config);
     }
 
     /// <summary>

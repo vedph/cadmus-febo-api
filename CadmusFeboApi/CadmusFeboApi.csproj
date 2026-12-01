@@ -4,9 +4,9 @@
 		<TargetFramework>net11.0</TargetFramework>
 		<Nullable>enable</Nullable>
 		<ImplicitUsings>enable</ImplicitUsings>
-		<Version>5.0.1</Version>
-		<FileVersion>5.0.1</FileVersion>
-		<AssemblyVersion>5.0.1</AssemblyVersion>
+		<Version>5.1.0</Version>
+		<FileVersion>5.1.0</FileVersion>
+		<AssemblyVersion>5.1.0</AssemblyVersion>
 	</PropertyGroup>
 
 	<ItemGroup>
@@ -35,9 +35,10 @@
 		<PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
 		<PackageReference Include="Microsoft.AspNetCore.Mvc.NewtonsoftJson" Version="11.0.0" />
 		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="Pleiades.Api.Controllers" Version="4.2.0" />
 		<PackageReference Include="Polly" Version="8.9.1" />
-		<PackageReference Include="Scalar.AspNetCore" Version="3.2.0" />
-		<PackageReference Include="Serilog" Version="4.4.0" />
+		<PackageReference Include="Scalar.AspNetCore" Version="3.4.0" />
+		<PackageReference Include="Serilog" Version="4.4.1" />
 		<PackageReference Include="Serilog.AspNetCore" Version="11.0.0" />
 		<PackageReference Include="Serilog.Exceptions" Version="8.4.0" />
 		<PackageReference Include="Serilog.Extensions.Hosting" Version="11.0.0" />
